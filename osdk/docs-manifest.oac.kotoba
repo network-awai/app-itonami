@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for network-awai/app-itonami
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.itonamienginelifecycle.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-itonami")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7051)
+    (:md/sha256 "cdf0c8e183d6d57f271d1fd2e8dabe7b881cfdca782b6093510535a6dfa66f1e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 11975)
+    (:md/sha256 "b0632786702fe224a7561db46859aee8b1f31ce46ef7d6d14002e479509f4113"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/grok-account-menu-reference.md")
+    (:md/role :doc)
+    (:md/bytes 2161)
+    (:md/sha256 "bd1b30bf8875fbf01f8a14584e94c1e79223fa3216b70dd6264bfef09c376926"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/itonami-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 5594)
+    (:md/sha256 "55761bcc22b50af8451bef378cdd849520bf106050f97d77b910cf06a84a49c7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 10916)
+    (:md/sha256 "f0a20cf968b319ed6ee80f06b4964750f300bac553ac6463c4912dbe7f808e4d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/shadow-mirror-removal.md")
+    (:md/role :doc)
+    (:md/bytes 1566)
+    (:md/sha256 "559e3284ffb4eb48acababe6dfda0553380cc37c9073dead270d58a62be14df0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1877)
+    (:md/sha256 "fe9414b9980b6f80e5f1edca161d30ef0425ee3eafcbb9f6d929ca4fa3c1195f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/profiles/svelte-to-cljs/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 3403)
+    (:md/sha256 "5ac6e21ae4618ea698fbd32c4ecdad3830cce24d92897f40b80d976a5c7d0fa0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "web/vendor/README.md")
+    (:md/role :readme)
+    (:md/bytes 1451)
+    (:md/sha256 "95dc4a4033104a3b0dc78b9e2486866ee3476575ac32ef7bd3d1389cf2dfe728"))
+
+)

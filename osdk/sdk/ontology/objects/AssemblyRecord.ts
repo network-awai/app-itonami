@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EngineDesign } from './EngineDesign.js';
 import type { TestResult } from './TestResult.js';
-import type { DigitalTwin } from './DigitalTwin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +18,24 @@ import type {
 
 export namespace AssemblyRecord {
   export type PropertyKeys =
-    | 'assembledAt'
-    | 'assemblyStation'
-    | 'componentCount'
+    | 'assemblyTimestamp'
+    | 'buildSequence'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'qualityScore'
+    | 'isTorqueVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serialNumber'
+    | 'torqueNm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly design: $SingleLinkAccessor<EngineDesign>;
-    readonly digitalTwins: DigitalTwin.ObjectSet;
     readonly testResults: TestResult.ObjectSet;
   }
 
@@ -42,21 +43,21 @@ export namespace AssemblyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AssembledAt'
+     *   display name: 'AssemblyTimestamp'
      */
-    readonly assembledAt: $PropType['timestamp'] | undefined;
+    readonly assemblyTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssemblyStation'
+     *   display name: 'BuildSequence'
      */
-    readonly assemblyStation: $PropType['string'] | undefined;
+    readonly buildSequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +91,33 @@ export namespace AssemblyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'QualityScore'
+     *   display name: 'IsTorqueVerified'
      */
-    readonly qualityScore: $PropType['double'] | undefined;
+    readonly isTorqueVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SerialNumber'
      */
     readonly serialNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TorqueNm'
+     */
+    readonly torqueNm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface AssemblyRecord extends $ObjectTypeDefinition {
     strictProps: AssemblyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AssemblyRecord';
-    description: 'A record of engine assembly, tracking component installation and build sequence.';
+    description: 'A simulated assembly record tracking component installation, torque values, and build sequence for an engine unit.';
     displayName: 'Assembly Record';
     icon: {
       type: 'blueprint';
@@ -150,14 +169,13 @@ export interface AssemblyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       design: $ObjectMetadata.Link<EngineDesign, false>;
-      digitalTwins: $ObjectMetadata.Link<DigitalTwin, true>;
       testResults: $ObjectMetadata.Link<TestResult, true>;
     };
     pluralDisplayName: '';
@@ -167,21 +185,21 @@ export interface AssemblyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssembledAt'
+       *   display name: 'AssemblyTimestamp'
        */
-      assembledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assemblyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssemblyStation'
+       *   display name: 'BuildSequence'
        */
-      assemblyStation: $PropertyDef<'string', 'nullable', 'single'>;
+      buildSequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCount'
+       *   display name: 'CanonicalTargetId'
        */
-      componentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +233,33 @@ export interface AssemblyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QualityScore'
+       *   display name: 'IsTorqueVerified'
        */
-      qualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      isTorqueVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SerialNumber'
        */
       serialNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TorqueNm'
+       */
+      torqueNm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

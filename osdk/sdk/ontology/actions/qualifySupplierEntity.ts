@@ -8,14 +8,14 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerEngineDesign {
+export namespace qualifySupplierEntity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bypassRatio: {
-      displayName: 'BypassRatio';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,29 +23,11 @@ export namespace registerEngineDesign {
       nullable: false;
       type: 'timestamp';
     };
-    designAuthority: {
-      displayName: 'DesignAuthority';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    designRevision: {
-      displayName: 'DesignRevision';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    engineModelCode: {
-      displayName: 'EngineModelCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -65,17 +47,41 @@ export namespace registerEngineDesign {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    isicClassCode: {
+      displayName: 'IsicClassCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isQualified: {
+      displayName: 'IsQualified';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    qualificationTimestamp: {
+      displayName: 'QualificationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    thrustRatingKn: {
-      displayName: 'ThrustRatingKn';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    supplierName: {
+      displayName: 'SupplierName';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,20 +98,14 @@ export namespace registerEngineDesign {
   };
 
   /**
-   * Create a new engine design record with initial specifications and design authority assignment.
+   * Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp.
    */
   export interface Params {
-    readonly bypassRatio: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly designAuthority?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly designRevision?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly engineModelCode: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -113,9 +113,17 @@ export namespace registerEngineDesign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isicClassCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly thrustRatingKn: ActionParam.PrimitiveType<'double'>;
+    readonly isQualified: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly qualificationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly supplierName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace registerEngineDesign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new engine design record with initial specifications and design authority assignment.
+     * Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerEngineDesign.Params,
+      args: qualifySupplierEntity.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerEngineDesign.Params>,
+      args: ReadonlyArray<qualifySupplierEntity.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a new engine design record with initial specifications and design authority assignment.
+ * Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} bypassRatio
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [designAuthority]
- * @param {ActionParam.PrimitiveType<"integer">} [designRevision]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} engineModelCode
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"double">} thrustRatingKn
+ * @param {ActionParam.PrimitiveType<"string">} isicClassCode
+ * @param {ActionParam.PrimitiveType<"boolean">} isQualified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [qualificationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} supplierName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerEngineDesign extends ActionDefinition<registerEngineDesign.Signatures> {
+export interface qualifySupplierEntity extends ActionDefinition<qualifySupplierEntity.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerEngineDesign';
-    description: 'Create a new engine design record with initial specifications and design authority assignment.';
-    displayName: 'Register Engine Design';
+    apiName: 'qualifySupplierEntity';
+    description: 'Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp.';
+    displayName: 'Qualify Supplier Entity';
     modifiedEntities: {
-      EngineDesign: {
+      SupplierEntity: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerEngineDesign.ParamsDefinition;
-    rid: 'ri.action.register-engine-design';
+    parameters: qualifySupplierEntity.ParamsDefinition;
+    rid: 'ri.action.qualify-supplier-entity';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-engine-design';
+    unsanitizedApiName: 'qualify-supplier-entity';
 
-    signatures: registerEngineDesign.Signatures;
+    signatures: qualifySupplierEntity.Signatures;
   };
-  apiName: 'registerEngineDesign';
+  apiName: 'qualifySupplierEntity';
   type: 'action';
-  unsanitizedApiName: 'register-engine-design';
+  unsanitizedApiName: 'qualify-supplier-entity';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerEngineDesign: registerEngineDesign = {
-  apiName: 'registerEngineDesign',
+export const qualifySupplierEntity: qualifySupplierEntity = {
+  apiName: 'qualifySupplierEntity',
   type: 'action',
-  unsanitizedApiName: 'register-engine-design',
+  unsanitizedApiName: 'qualify-supplier-entity',
   osdkMetadata: $osdkMetadata,
 };

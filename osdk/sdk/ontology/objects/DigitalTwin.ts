@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssemblyRecord } from './AssemblyRecord.js';
+import type { TestResult } from './TestResult.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,39 @@ import type {
 
 export namespace DigitalTwin {
   export type PropertyKeys =
-    | 'aircraftRegistration'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cyclesSinceOverhaul'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'flightHours'
     | 'governanceStatus'
-    | 'lastSyncedAt'
-    | 'operationalStatus'
+    | 'healthIndex'
+    | 'isMaintenanceDue'
+    | 'lastSyncTimestamp'
+    | 'ontologyVerificationState'
+    | 'operationalHours'
+    | 'repositoryAnchorId'
+    | 'twinId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assembly: $SingleLinkAccessor<AssemblyRecord>;
+    readonly testResults: $SingleLinkAccessor<TestResult>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AircraftRegistration'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aircraftRegistration: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CyclesSinceOverhaul'
-     */
-    readonly cyclesSinceOverhaul: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +71,51 @@ export namespace DigitalTwin {
     /**
      *   property status: active
      *
-     *   display name: 'FlightHours'
-     */
-    readonly flightHours: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'HealthIndex'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly healthIndex: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'IsMaintenanceDue'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly isMaintenanceDue: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastSyncTimestamp'
+     */
+    readonly lastSyncTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperationalHours'
+     */
+    readonly operationalHours: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TwinId'
+     */
+    readonly twinId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DigitalTwin extends $ObjectTypeDefinition {
     strictProps: DigitalTwin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DigitalTwin';
-    description: 'A digital-twin operational record for an in-service engine, tracking simulated flight hours and maintenance state.';
+    description: 'A simulated digital-twin instance representing an in-service engine, tracking operational hours, health index, and maintenance state.';
     displayName: 'Digital Twin';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface DigitalTwin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assembly: $ObjectMetadata.Link<AssemblyRecord, false>;
+      testResults: $ObjectMetadata.Link<TestResult, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +182,15 @@ export interface DigitalTwin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AircraftRegistration'
+       *   display name: 'CanonicalTargetId'
        */
-      aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CyclesSinceOverhaul'
-       */
-      cyclesSinceOverhaul: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +212,51 @@ export interface DigitalTwin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlightHours'
-       */
-      flightHours: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'HealthIndex'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      healthIndex: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'IsMaintenanceDue'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      isMaintenanceDue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastSyncTimestamp'
+       */
+      lastSyncTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperationalHours'
+       */
+      operationalHours: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TwinId'
+       */
+      twinId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

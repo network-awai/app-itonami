@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueProcurementOrder {
+export namespace syncDigitalTwinTelemetry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +47,44 @@ export namespace issueProcurementOrder {
       nullable: false;
       type: 'string';
     };
-    orderQuantity: {
-      displayName: 'OrderQuantity';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    orderStatus: {
-      displayName: 'OrderStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    procuredAt: {
-      displayName: 'ProcuredAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    unitCostUsd: {
-      displayName: 'UnitCostUsd';
+    healthIndex: {
+      displayName: 'HealthIndex';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    unspcCommodityCode: {
-      displayName: 'UnspcCommodityCode';
+    isMaintenanceDue: {
+      displayName: 'IsMaintenanceDue';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastSyncTimestamp: {
+      displayName: 'LastSyncTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationalHours: {
+      displayName: 'OperationalHours';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    twinId: {
+      displayName: 'TwinId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +104,11 @@ export namespace issueProcurementOrder {
   };
 
   /**
-   * Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier.
+   * Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +119,19 @@ export namespace issueProcurementOrder {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly orderQuantity: ActionParam.PrimitiveType<'integer'>;
+    readonly healthIndex: ActionParam.PrimitiveType<'double'>;
 
-    readonly orderStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isMaintenanceDue?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly procuredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSyncTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly unitCostUsd: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly unspcCommodityCode: ActionParam.PrimitiveType<'string'>;
+    readonly operationalHours: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly twinId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace issueProcurementOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier.
+     * Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueProcurementOrder.Params,
+      args: syncDigitalTwinTelemetry.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueProcurementOrder.Params>,
+      args: ReadonlyArray<syncDigitalTwinTelemetry.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier.
+ * Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} orderQuantity
- * @param {ActionParam.PrimitiveType<"string">} [orderStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} [procuredAt]
- * @param {ActionParam.PrimitiveType<"double">} unitCostUsd
- * @param {ActionParam.PrimitiveType<"string">} unspcCommodityCode
+ * @param {ActionParam.PrimitiveType<"double">} healthIndex
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMaintenanceDue]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} operationalHours
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} twinId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueProcurementOrder extends ActionDefinition<issueProcurementOrder.Signatures> {
+export interface syncDigitalTwinTelemetry extends ActionDefinition<syncDigitalTwinTelemetry.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueProcurementOrder';
-    description: 'Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier.';
-    displayName: 'Issue Procurement Order';
+    apiName: 'syncDigitalTwinTelemetry';
+    description: 'Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync.';
+    displayName: 'Sync Digital Twin Telemetry';
     modifiedEntities: {
-      ProcurementOrder: {
+      DigitalTwin: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueProcurementOrder.ParamsDefinition;
-    rid: 'ri.action.issue-procurement-order';
+    parameters: syncDigitalTwinTelemetry.ParamsDefinition;
+    rid: 'ri.action.sync-digital-twin-telemetry';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-procurement-order';
+    unsanitizedApiName: 'sync-digital-twin-telemetry';
 
-    signatures: issueProcurementOrder.Signatures;
+    signatures: syncDigitalTwinTelemetry.Signatures;
   };
-  apiName: 'issueProcurementOrder';
+  apiName: 'syncDigitalTwinTelemetry';
   type: 'action';
-  unsanitizedApiName: 'issue-procurement-order';
+  unsanitizedApiName: 'sync-digital-twin-telemetry';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueProcurementOrder: issueProcurementOrder = {
-  apiName: 'issueProcurementOrder',
+export const syncDigitalTwinTelemetry: syncDigitalTwinTelemetry = {
+  apiName: 'syncDigitalTwinTelemetry',
   type: 'action',
-  unsanitizedApiName: 'issue-procurement-order',
+  unsanitizedApiName: 'sync-digital-twin-telemetry',
   osdkMetadata: $osdkMetadata,
 };

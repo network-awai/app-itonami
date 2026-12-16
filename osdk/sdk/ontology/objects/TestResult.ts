@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AssemblyRecord } from './AssemblyRecord.js';
+import type { DigitalTwin } from './DigitalTwin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,34 @@ import type {
 
 export namespace TestResult {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'egtsDegreesCelsius'
     | 'entityId'
     | 'executionMode'
-    | 'fuelFlowKgph'
     | 'governanceStatus'
-    | 'measuredThrustKn'
-    | 'passFail'
-    | 'testedAt'
+    | 'isTestPassed'
+    | 'n1Percent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'testTimestamp'
     | 'testType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assembly: $SingleLinkAccessor<AssemblyRecord>;
+    readonly assemblyRecord: $SingleLinkAccessor<AssemblyRecord>;
+    readonly digitalTwin: DigitalTwin.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +61,12 @@ export namespace TestResult {
     /**
      *   property status: active
      *
+     *   display name: 'EgtsDegreesCelsius'
+     */
+    readonly egtsDegreesCelsius: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -62,33 +79,39 @@ export namespace TestResult {
     /**
      *   property status: active
      *
-     *   display name: 'FuelFlowKgph'
-     */
-    readonly fuelFlowKgph: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredThrustKn'
+     *   display name: 'IsTestPassed'
      */
-    readonly measuredThrustKn: $PropType['double'] | undefined;
+    readonly isTestPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassFail'
+     *   display name: 'N1Percent'
      */
-    readonly passFail: $PropType['boolean'] | undefined;
+    readonly n1Percent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly testedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestTimestamp'
+     */
+    readonly testTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface TestResult extends $ObjectTypeDefinition {
     strictProps: TestResult.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TestResult';
-    description: 'A simulated test result for an assembled engine, covering performance and compliance checks.';
+    description: 'A simulated test result capturing run-time metrics, pass/fail status, and certification posture for an engine.';
     displayName: 'Test Result';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,25 @@ export interface TestResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assembly: $ObjectMetadata.Link<AssemblyRecord, false>;
+      assemblyRecord: $ObjectMetadata.Link<AssemblyRecord, false>;
+      digitalTwin: $ObjectMetadata.Link<DigitalTwin, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +203,12 @@ export interface TestResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgtsDegreesCelsius'
+       */
+      egtsDegreesCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -185,33 +221,39 @@ export interface TestResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuelFlowKgph'
-       */
-      fuelFlowKgph: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredThrustKn'
+       *   display name: 'IsTestPassed'
        */
-      measuredThrustKn: $PropertyDef<'double', 'nullable', 'single'>;
+      isTestPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassFail'
+       *   display name: 'N1Percent'
        */
-      passFail: $PropertyDef<'boolean', 'nullable', 'single'>;
+      n1Percent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      testedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestTimestamp'
+       */
+      testTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

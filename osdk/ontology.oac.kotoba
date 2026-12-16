@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-itonami")
   (:iri-base "https://itonami.cloud/ns/itonami-engine-lifecycle#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-engine-lifecycle/EngineDesign
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-engine-lifecycle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-engine-lifecycle/entityId)
-    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/engineModelCode :itonami-engine-lifecycle/thrustRatingKn :itonami-engine-lifecycle/bypassRatio :itonami-engine-lifecycle/designRevision :itonami-engine-lifecycle/designAuthority :itonami-engine-lifecycle/lastUpdated])
-    (:invariant "An engine may not enter a later phase until all preceding phases are marked complete.")
-    (:meaning "Governs the sequential phase transitions from design through digital-twin operations."))
+    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/designCode :itonami-engine-lifecycle/thrustClassKnf :itonami-engine-lifecycle/bypassRatio :itonami-engine-lifecycle/designPhase :itonami-engine-lifecycle/isDesignFrozen :itonami-engine-lifecycle/lastRevisionTimestamp])
+    (:invariant "An engine may not enter the assembly phase until its design is frozen and all procurement orders are fulfilled.")
+    (:meaning "Governs the ordered progression of an engine through design, procurement, assembly, testing, and digital-twin operations."))
 
   (class :itonami-engine-lifecycle/ProcurementOrder
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-engine-lifecycle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-engine-lifecycle/entityId)
-    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/unspcCommodityCode :itonami-engine-lifecycle/orderQuantity :itonami-engine-lifecycle/unitCostUsd :itonami-engine-lifecycle/orderStatus :itonami-engine-lifecycle/procuredAt])
-    (:invariant "Every ProcurementOrder must carry a valid 8-digit UNSPSC commodity code.")
-    (:meaning "Enforces UNSPSC 8-digit commodity coding on all procurement orders."))
-
-  (class :itonami-engine-lifecycle/SupplierOrganization
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-engine-lifecycle/DomainGovernedArtifact])
-    (:primary-key :itonami-engine-lifecycle/entityId)
-    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/supplierName :itonami-engine-lifecycle/isicClassCode :itonami-engine-lifecycle/certificationLevel :itonami-engine-lifecycle/countryCode :itonami-engine-lifecycle/activeSince])
-    (:invariant "Every SupplierOrganization must carry a valid 4-digit ISIC Rev.4 class code.")
-    (:meaning "Enforces ISIC Rev.4 4-digit class coding on supplier organizations."))
+    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/orderCode :itonami-engine-lifecycle/unspscCode :itonami-engine-lifecycle/isicClassCode :itonami-engine-lifecycle/quantity :itonami-engine-lifecycle/unitCostUsd :itonami-engine-lifecycle/orderTimestamp])
+    (:invariant "The unspscCode must be exactly 8 digits and the isicClassCode must be exactly 4 digits.")
+    (:meaning "Enforces that every procurement order carries a valid UNSPSC 8-digit commodity code and links to an ISIC Rev.4 classified supplier."))
 
   (class :itonami-engine-lifecycle/AssemblyRecord
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-engine-lifecycle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-engine-lifecycle/entityId)
-    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/serialNumber :itonami-engine-lifecycle/assemblyStation :itonami-engine-lifecycle/componentCount :itonami-engine-lifecycle/qualityScore :itonami-engine-lifecycle/assembledAt])
-    (:invariant "No record in this ontology may assert real-world airworthiness certification; all such fields are simulated values.")
-    (:meaning "Distinguishes simulated certification and test results from real-world airworthiness authority."))
+    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/serialNumber :itonami-engine-lifecycle/buildSequence :itonami-engine-lifecycle/torqueNm :itonami-engine-lifecycle/isTorqueVerified :itonami-engine-lifecycle/assemblyTimestamp])
+    (:invariant "No test result in this ontology may be treated as an actual airworthiness certification; isTestPassed reflects simulated acceptance only.")
+    (:meaning "Distinguishes simulated test results from real airworthiness certification; all results in this ontology are simulation data."))
 
   (class :itonami-engine-lifecycle/TestResult
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-engine-lifecycle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-engine-lifecycle/entityId)
-    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/testType :itonami-engine-lifecycle/passFail :itonami-engine-lifecycle/measuredThrustKn :itonami-engine-lifecycle/fuelFlowKgph :itonami-engine-lifecycle/testedAt])
-    (:invariant "Every DigitalTwin must be traceable back through its AssemblyRecord, TestResult, ProcurementOrder, and EngineDesign lineage.")
-    (:meaning "Ensures end-to-end traceability from design through procurement, assembly, testing, and digital-twin operations."))
+    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/testType :itonami-engine-lifecycle/egtsDegreesCelsius :itonami-engine-lifecycle/n1Percent :itonami-engine-lifecycle/isTestPassed :itonami-engine-lifecycle/testTimestamp])
+    (:invariant "The healthIndex must remain in the range [0.0, 1.0] and isMaintenanceDue must be true when healthIndex drops below 0.3.")
+    (:meaning "Tracks the health index and maintenance state of a digital twin, ensuring operational data is consistent with test history."))
 
   (class :itonami-engine-lifecycle/DigitalTwin
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-engine-lifecycle/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-engine-lifecycle/entityId)
-    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/aircraftRegistration :itonami-engine-lifecycle/flightHours :itonami-engine-lifecycle/cyclesSinceOverhaul :itonami-engine-lifecycle/operationalStatus :itonami-engine-lifecycle/lastSyncedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A digital-twin operational record for an in-service engine, tracking simulated flight hours and maintenance state."))
+    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/twinId :itonami-engine-lifecycle/operationalHours :itonami-engine-lifecycle/healthIndex :itonami-engine-lifecycle/isMaintenanceDue :itonami-engine-lifecycle/lastSyncTimestamp])
+    (:invariant "A ProcurementOrder may not link to a SupplierEntity whose isQualified is false.")
+    (:meaning "Ensures that only qualified suppliers may be linked to procurement orders."))
 
-  (relation :itonami-engine-lifecycle/designsProcurementOrders
+  (class :itonami-engine-lifecycle/SupplierEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-engine-lifecycle/entityId)
+    (:required [:itonami-engine-lifecycle/entityId :itonami-engine-lifecycle/supplierName :itonami-engine-lifecycle/isicClassCode :itonami-engine-lifecycle/isQualified :itonami-engine-lifecycle/qualificationTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A simulated supplier record with ISIC Rev.4 industry classification and qualification status."))
+
+  (relation :itonami-engine-lifecycle/designHasProcurementOrders
     (:from :itonami-engine-lifecycle/EngineDesign)
     (:to :itonami-engine-lifecycle/ProcurementOrder)
     (:foreign-key :itonami-engine-lifecycle/entityId))
 
-  (relation :itonami-engine-lifecycle/procurementOrdersFromSupplier
-    (:from :itonami-engine-lifecycle/SupplierOrganization)
-    (:to :itonami-engine-lifecycle/ProcurementOrder)
+  (relation :itonami-engine-lifecycle/procurementOrderHasSupplier
+    (:from :itonami-engine-lifecycle/ProcurementOrder)
+    (:to :itonami-engine-lifecycle/SupplierEntity)
     (:foreign-key :itonami-engine-lifecycle/entityId))
 
-  (relation :itonami-engine-lifecycle/assemblyRecordsForDesign
+  (relation :itonami-engine-lifecycle/engineDesignHasAssemblyRecords
     (:from :itonami-engine-lifecycle/EngineDesign)
     (:to :itonami-engine-lifecycle/AssemblyRecord)
     (:foreign-key :itonami-engine-lifecycle/entityId))
 
-  (relation :itonami-engine-lifecycle/testResultsForAssembly
+  (relation :itonami-engine-lifecycle/assemblyRecordHasTestResults
     (:from :itonami-engine-lifecycle/AssemblyRecord)
     (:to :itonami-engine-lifecycle/TestResult)
     (:foreign-key :itonami-engine-lifecycle/entityId))
 
-  (relation :itonami-engine-lifecycle/digitalTwinsForAssembly
-    (:from :itonami-engine-lifecycle/AssemblyRecord)
+  (relation :itonami-engine-lifecycle/testResultFeedsDigitalTwin
+    (:from :itonami-engine-lifecycle/TestResult)
     (:to :itonami-engine-lifecycle/DigitalTwin)
     (:foreign-key :itonami-engine-lifecycle/entityId))
 
-  (action :itonami-engine-lifecycle/register-engine-design
+  (cross-relation :itonami-engine-lifecycle/itonamiEngineLifecycleToRepositoryAnchor
+    (:from :itonami-engine-lifecycle/EngineDesign)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-engine-lifecycle/repositoryAnchorId))
+
+  (cross-relation :itonami-engine-lifecycle/itonamiEngineLifecycleToCanonicalParent
+    (:from :itonami-engine-lifecycle/EngineDesign)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-engine-lifecycle/canonicalTargetId))
+
+  (action :itonami-engine-lifecycle/freeze-engine-design
     (:target :itonami-engine-lifecycle/EngineDesign)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new engine design record with initial specifications and design authority assignment."))
+    (:meaning "Sets isDesignFrozen to true, locking the design baseline for downstream procurement."))
 
-  (action :itonami-engine-lifecycle/issue-procurement-order
-    (:target :itonami-engine-lifecycle/ProcurementOrder)
+  (action :itonami-engine-lifecycle/qualify-supplier-entity
+    (:target :itonami-engine-lifecycle/SupplierEntity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier."))
+    (:meaning "Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp."))
 
-  (action :itonami-engine-lifecycle/record-assembly-completion
+  (action :itonami-engine-lifecycle/verify-assembly-torque
     (:target :itonami-engine-lifecycle/AssemblyRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log the completion of an engine assembly, assigning a serial number and quality score."))
+    (:meaning "Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications."))
 
-  (action :itonami-engine-lifecycle/log-test-result
+  (action :itonami-engine-lifecycle/record-test-outcome
     (:target :itonami-engine-lifecycle/TestResult)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics."))
+    (:meaning "Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run."))
 
-  (action :itonami-engine-lifecycle/activate-digital-twin
+  (action :itonami-engine-lifecycle/sync-digital-twin-telemetry
     (:target :itonami-engine-lifecycle/DigitalTwin)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or activate a digital-twin operational record for an engine entering simulated service."))
+    (:meaning "Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync."))
 
 )

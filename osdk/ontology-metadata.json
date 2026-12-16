@@ -1,677 +1,9 @@
 {
   "actionTypes": {
-    "activate-digital-twin": {
-      "apiName": "activate-digital-twin",
-      "description": "Create or activate a digital-twin operational record for an engine entering simulated service.",
-      "displayName": "Activate Digital Twin",
-      "operations": [
-        {
-          "objectTypeApiName": "DigitalTwin",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "aircraftRegistration": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AircraftRegistration",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "cyclesSinceOverhaul": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CyclesSinceOverhaul",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "flightHours": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FlightHours",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lastSyncedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSyncedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "operationalStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OperationalStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.activate-digital-twin",
-      "status": "ACTIVE"
-    },
-    "issue-procurement-order": {
-      "apiName": "issue-procurement-order",
-      "description": "Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier.",
-      "displayName": "Issue Procurement Order",
-      "operations": [
-        {
-          "objectTypeApiName": "ProcurementOrder",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "orderQuantity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OrderQuantity",
-          "required": true,
-          "typeClasses": []
-        },
-        "orderStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OrderStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "procuredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProcuredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "unitCostUsd": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "UnitCostUsd",
-          "required": true,
-          "typeClasses": []
-        },
-        "unspcCommodityCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UnspcCommodityCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.issue-procurement-order",
-      "status": "ACTIVE"
-    },
-    "log-test-result": {
-      "apiName": "log-test-result",
-      "description": "Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics.",
-      "displayName": "Log Test Result",
-      "operations": [
-        {
-          "objectTypeApiName": "TestResult",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fuelFlowKgph": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FuelFlowKgph",
-          "required": false,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "measuredThrustKn": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MeasuredThrustKn",
-          "required": true,
-          "typeClasses": []
-        },
-        "passFail": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PassFail",
-          "required": true,
-          "typeClasses": []
-        },
-        "testType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TestType",
-          "required": true,
-          "typeClasses": []
-        },
-        "testedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "TestedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.log-test-result",
-      "status": "ACTIVE"
-    },
-    "record-assembly-completion": {
-      "apiName": "record-assembly-completion",
-      "description": "Log the completion of an engine assembly, assigning a serial number and quality score.",
-      "displayName": "Record Assembly Completion",
-      "operations": [
-        {
-          "objectTypeApiName": "AssemblyRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "assembledAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AssembledAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "assemblyStation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AssemblyStation",
-          "required": true,
-          "typeClasses": []
-        },
-        "componentCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ComponentCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "qualityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "QualityScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "serialNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SerialNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-assembly-completion",
-      "status": "ACTIVE"
-    },
-    "register-engine-design": {
-      "apiName": "register-engine-design",
-      "description": "Create a new engine design record with initial specifications and design authority assignment.",
-      "displayName": "Register Engine Design",
+    "freeze-engine-design": {
+      "apiName": "freeze-engine-design",
+      "description": "Sets isDesignFrozen to true, locking the design baseline for downstream procurement.",
+      "displayName": "Freeze Engine Design",
       "operations": [
         {
           "objectTypeApiName": "EngineDesign",
@@ -688,6 +20,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -697,21 +38,21 @@
           "required": true,
           "typeClasses": []
         },
-        "designAuthority": {
+        "designCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DesignAuthority",
-          "required": false,
+          "displayName": "DesignCode",
+          "required": true,
           "typeClasses": []
         },
-        "designRevision": {
+        "designPhase": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DesignRevision",
+          "displayName": "DesignPhase",
           "required": false,
           "typeClasses": []
         },
@@ -721,15 +62,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "engineModelCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EngineModelCode",
           "required": true,
           "typeClasses": []
         },
@@ -804,21 +136,48 @@
             }
           }
         },
-        "lastUpdated": {
+        "isDesignFrozen": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDesignFrozen",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRevisionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastRevisionTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "thrustRatingKn": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "thrustClassKnf": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ThrustRatingKn",
+          "displayName": "ThrustClassKnf",
           "required": true,
           "typeClasses": []
         },
@@ -841,123 +200,882 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-engine-design",
+      "rid": "ri.action.freeze-engine-design",
+      "status": "ACTIVE"
+    },
+    "qualify-supplier-entity": {
+      "apiName": "qualify-supplier-entity",
+      "description": "Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp.",
+      "displayName": "Qualify Supplier Entity",
+      "operations": [
+        {
+          "objectTypeApiName": "SupplierEntity",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isQualified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsQualified",
+          "required": true,
+          "typeClasses": []
+        },
+        "isicClassCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicClassCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "qualificationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "QualificationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supplierName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupplierName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.qualify-supplier-entity",
+      "status": "ACTIVE"
+    },
+    "record-test-outcome": {
+      "apiName": "record-test-outcome",
+      "description": "Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run.",
+      "displayName": "Record Test Outcome",
+      "operations": [
+        {
+          "objectTypeApiName": "TestResult",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "egtsDegreesCelsius": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EgtsDegreesCelsius",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isTestPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsTestPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "n1Percent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "N1Percent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "testTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TestTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "testType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TestType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-test-outcome",
+      "status": "ACTIVE"
+    },
+    "sync-digital-twin-telemetry": {
+      "apiName": "sync-digital-twin-telemetry",
+      "description": "Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync.",
+      "displayName": "Sync Digital Twin Telemetry",
+      "operations": [
+        {
+          "objectTypeApiName": "DigitalTwin",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "healthIndex": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HealthIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "isMaintenanceDue": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMaintenanceDue",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastSyncTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSyncTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalHours": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OperationalHours",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "twinId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TwinId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sync-digital-twin-telemetry",
+      "status": "ACTIVE"
+    },
+    "verify-assembly-torque": {
+      "apiName": "verify-assembly-torque",
+      "description": "Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications.",
+      "displayName": "Verify Assembly Torque",
+      "operations": [
+        {
+          "objectTypeApiName": "AssemblyRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "assemblyTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AssemblyTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "buildSequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BuildSequence",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isTorqueVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsTorqueVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "serialNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SerialNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "torqueNm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TorqueNm",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-assembly-torque",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-itonami under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AssemblyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -970,7 +1088,7 @@
           "cardinality": "ONE",
           "displayName": "design",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EngineDesign.assembly-records-for-design.AssemblyRecord",
+          "linkTypeRid": "ri.EngineDesign.engine-design-has-assembly-records.AssemblyRecord",
           "objectTypeApiName": "EngineDesign",
           "status": "ACTIVE"
         },
@@ -978,16 +1096,8 @@
           "apiName": "testResults",
           "cardinality": "MANY",
           "displayName": "testResults",
-          "linkTypeRid": "ri.AssemblyRecord.test-results-for-assembly.TestResult",
+          "linkTypeRid": "ri.AssemblyRecord.assembly-record-has-test-results.TestResult",
           "objectTypeApiName": "TestResult",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "digitalTwins",
-          "cardinality": "MANY",
-          "displayName": "digitalTwins",
-          "linkTypeRid": "ri.AssemblyRecord.digital-twins-for-assembly.DigitalTwin",
-          "objectTypeApiName": "DigitalTwin",
           "status": "ACTIVE"
         }
       ],
@@ -995,7 +1105,7 @@
         "aliases": [],
         "apiName": "AssemblyRecord",
         "datasources": [],
-        "description": "A record of engine assembly, tracking component installation and build sequence.",
+        "description": "A simulated assembly record tracking component installation, torque values, and build sequence for an engine unit.",
         "displayName": "Assembly Record",
         "icon": {
           "color": "#2D72D2",
@@ -1005,36 +1115,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assembledAt": {
+          "assemblyTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssembledAt",
-            "rid": "ri.AssemblyRecord.assembledAt",
+            "displayName": "AssemblyTimestamp",
+            "rid": "ri.AssemblyRecord.assemblyTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assemblyStation": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AssemblyStation",
-            "rid": "ri.AssemblyRecord.assemblyStation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "componentCount": {
+          "buildSequence": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ComponentCount",
-            "rid": "ri.AssemblyRecord.componentCount",
+            "displayName": "BuildSequence",
+            "rid": "ri.AssemblyRecord.buildSequence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AssemblyRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1101,12 +1211,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qualityScore": {
+          "isTorqueVerified": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "QualityScore",
-            "rid": "ri.AssemblyRecord.qualityScore",
+            "displayName": "IsTorqueVerified",
+            "rid": "ri.AssemblyRecord.isTorqueVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AssemblyRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AssemblyRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1119,6 +1253,18 @@
             },
             "displayName": "SerialNumber",
             "rid": "ri.AssemblyRecord.serialNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "torqueNm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TorqueNm",
+            "rid": "ri.AssemblyRecord.torqueNm",
             "status": {
               "type": "active"
             },
@@ -1159,7 +1305,7 @@
     "DigitalTwin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1168,12 +1314,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "assembly",
+          "apiName": "testResults",
           "cardinality": "ONE",
-          "displayName": "assembly",
+          "displayName": "testResults",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AssemblyRecord.digital-twins-for-assembly.DigitalTwin",
-          "objectTypeApiName": "AssemblyRecord",
+          "linkTypeRid": "ri.TestResult.test-result-feeds-digital-twin.DigitalTwin",
+          "objectTypeApiName": "TestResult",
           "status": "ACTIVE"
         }
       ],
@@ -1181,7 +1327,7 @@
         "aliases": [],
         "apiName": "DigitalTwin",
         "datasources": [],
-        "description": "A digital-twin operational record for an in-service engine, tracking simulated flight hours and maintenance state.",
+        "description": "A simulated digital-twin instance representing an in-service engine, tracking operational hours, health index, and maintenance state.",
         "displayName": "Digital Twin",
         "icon": {
           "color": "#2D72D2",
@@ -1191,12 +1337,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aircraftRegistration": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AircraftRegistration",
-            "rid": "ri.DigitalTwin.aircraftRegistration",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DigitalTwin.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1209,18 +1355,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DigitalTwin.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cyclesSinceOverhaul": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CyclesSinceOverhaul",
-            "rid": "ri.DigitalTwin.cyclesSinceOverhaul",
             "status": {
               "type": "active"
             },
@@ -1263,18 +1397,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flightHours": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FlightHours",
-            "rid": "ri.DigitalTwin.flightHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1287,24 +1409,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "healthIndex": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.DigitalTwin.lastSyncedAt",
+            "displayName": "HealthIndex",
+            "rid": "ri.DigitalTwin.healthIndex",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationalStatus": {
+          "isMaintenanceDue": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMaintenanceDue",
+            "rid": "ri.DigitalTwin.isMaintenanceDue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSyncTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSyncTimestamp",
+            "rid": "ri.DigitalTwin.lastSyncTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationalStatus",
-            "rid": "ri.DigitalTwin.operationalStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DigitalTwin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalHours": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OperationalHours",
+            "rid": "ri.DigitalTwin.operationalHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DigitalTwin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "twinId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TwinId",
+            "rid": "ri.DigitalTwin.twinId",
             "status": {
               "type": "active"
             },
@@ -1345,7 +1527,7 @@
     "EngineDesign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1357,7 +1539,7 @@
           "apiName": "procurementOrders",
           "cardinality": "MANY",
           "displayName": "procurementOrders",
-          "linkTypeRid": "ri.EngineDesign.designs-procurement-orders.ProcurementOrder",
+          "linkTypeRid": "ri.EngineDesign.design-has-procurement-orders.ProcurementOrder",
           "objectTypeApiName": "ProcurementOrder",
           "status": "ACTIVE"
         },
@@ -1365,8 +1547,26 @@
           "apiName": "assemblyRecords",
           "cardinality": "MANY",
           "displayName": "assemblyRecords",
-          "linkTypeRid": "ri.EngineDesign.assembly-records-for-design.AssemblyRecord",
+          "linkTypeRid": "ri.EngineDesign.engine-design-has-assembly-records.AssemblyRecord",
           "objectTypeApiName": "AssemblyRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-engine-lifecycle-to-repository-anchor.EngineDesign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-engine-lifecycle-to-canonical-parent.EngineDesign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1374,8 +1574,8 @@
         "aliases": [],
         "apiName": "EngineDesign",
         "datasources": [],
-        "description": "A design-phase record for an aircraft engine model, capturing engineering specifications and design authority.",
-        "displayName": "Engine Design Record",
+        "description": "A simulated engine design record capturing engineering specifications, thrust class, and design-phase milestones.",
+        "displayName": "Engine Design",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1396,6 +1596,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EngineDesign.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1408,24 +1620,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "designAuthority": {
+          "designCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DesignAuthority",
-            "rid": "ri.EngineDesign.designAuthority",
+            "displayName": "DesignCode",
+            "rid": "ri.EngineDesign.designCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "designRevision": {
+          "designPhase": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DesignRevision",
-            "rid": "ri.EngineDesign.designRevision",
+            "displayName": "DesignPhase",
+            "rid": "ri.EngineDesign.designPhase",
             "status": {
               "type": "active"
             },
@@ -1438,18 +1650,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EngineDesign.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engineModelCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EngineModelCode",
-            "rid": "ri.EngineDesign.engineModelCode",
             "status": {
               "type": "active"
             },
@@ -1492,24 +1692,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "isDesignFrozen": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.EngineDesign.lastUpdated",
+            "displayName": "IsDesignFrozen",
+            "rid": "ri.EngineDesign.isDesignFrozen",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "thrustRatingKn": {
+          "lastRevisionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRevisionTimestamp",
+            "rid": "ri.EngineDesign.lastRevisionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EngineDesign.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EngineDesign.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thrustClassKnf": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ThrustRatingKn",
-            "rid": "ri.EngineDesign.thrustRatingKn",
+            "displayName": "ThrustClassKnf",
+            "rid": "ri.EngineDesign.thrustClassKnf",
             "status": {
               "type": "active"
             },
@@ -1550,7 +1786,7 @@
     "ProcurementOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1563,17 +1799,16 @@
           "cardinality": "ONE",
           "displayName": "design",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EngineDesign.designs-procurement-orders.ProcurementOrder",
+          "linkTypeRid": "ri.EngineDesign.design-has-procurement-orders.ProcurementOrder",
           "objectTypeApiName": "EngineDesign",
           "status": "ACTIVE"
         },
         {
           "apiName": "supplier",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "supplier",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SupplierOrganization.procurement-orders-from-supplier.ProcurementOrder",
-          "objectTypeApiName": "SupplierOrganization",
+          "linkTypeRid": "ri.ProcurementOrder.procurement-order-has-supplier.SupplierEntity",
+          "objectTypeApiName": "SupplierEntity",
           "status": "ACTIVE"
         }
       ],
@@ -1581,7 +1816,7 @@
         "aliases": [],
         "apiName": "ProcurementOrder",
         "datasources": [],
-        "description": "A simulated procurement order for engine components, classified by UNSPSC commodity code and linked to a supplier.",
+        "description": "A simulated procurement order linking engine components to suppliers classified by ISIC Rev.4 industry class.",
         "displayName": "Procurement Order",
         "icon": {
           "color": "#2D72D2",
@@ -1591,6 +1826,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcurementOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1651,36 +1898,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderQuantity": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OrderQuantity",
-            "rid": "ri.ProcurementOrder.orderQuantity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "orderStatus": {
+          "isicClassCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrderStatus",
-            "rid": "ri.ProcurementOrder.orderStatus",
+            "displayName": "IsicClassCode",
+            "rid": "ri.ProcurementOrder.isicClassCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "procuredAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcurementOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrderCode",
+            "rid": "ri.ProcurementOrder.orderCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ProcuredAt",
-            "rid": "ri.ProcurementOrder.procuredAt",
+            "displayName": "OrderTimestamp",
+            "rid": "ri.ProcurementOrder.orderTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.ProcurementOrder.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcurementOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1699,12 +1982,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unspcCommodityCode": {
+          "unspscCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UnspcCommodityCode",
-            "rid": "ri.ProcurementOrder.unspcCommodityCode",
+            "displayName": "UnspscCode",
+            "rid": "ri.ProcurementOrder.unspscCode",
             "status": {
               "type": "active"
             },
@@ -1742,10 +2025,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SupplierOrganization": {
+    "SupplierEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1754,20 +2037,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "procurementOrders",
-          "cardinality": "MANY",
-          "displayName": "procurementOrders",
-          "linkTypeRid": "ri.SupplierOrganization.procurement-orders-from-supplier.ProcurementOrder",
+          "apiName": "orders",
+          "cardinality": "ONE",
+          "displayName": "orders",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProcurementOrder.procurement-order-has-supplier.SupplierEntity",
           "objectTypeApiName": "ProcurementOrder",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SupplierOrganization",
+        "apiName": "SupplierEntity",
         "datasources": [],
-        "description": "A supplier entity classified by ISIC Rev.4 industry class code.",
-        "displayName": "Supplier Organization",
+        "description": "A simulated supplier record with ISIC Rev.4 industry classification and qualification status.",
+        "displayName": "Supplier Entity",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1776,36 +2060,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeSince": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ActiveSince",
-            "rid": "ri.SupplierOrganization.activeSince",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "certificationLevel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CertificationLevel",
-            "rid": "ri.SupplierOrganization.certificationLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "countryCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CountryCode",
-            "rid": "ri.SupplierOrganization.countryCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplierEntity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1817,7 +2077,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SupplierOrganization.createdAt",
+            "rid": "ri.SupplierEntity.createdAt",
             "status": {
               "type": "active"
             },
@@ -1829,7 +2089,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SupplierOrganization.egressPermitted",
+            "rid": "ri.SupplierEntity.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1841,7 +2101,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.SupplierOrganization.entityId",
+            "rid": "ri.SupplierEntity.entityId",
             "status": {
               "type": "active"
             },
@@ -1853,7 +2113,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SupplierOrganization.executionMode",
+            "rid": "ri.SupplierEntity.executionMode",
             "status": {
               "type": "active"
             },
@@ -1865,7 +2125,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SupplierOrganization.governanceStatus",
+            "rid": "ri.SupplierEntity.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isQualified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsQualified",
+            "rid": "ri.SupplierEntity.isQualified",
             "status": {
               "type": "active"
             },
@@ -1877,7 +2149,43 @@
               "type": "string"
             },
             "displayName": "IsicClassCode",
-            "rid": "ri.SupplierOrganization.isicClassCode",
+            "rid": "ri.SupplierEntity.isicClassCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplierEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualificationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "QualificationTimestamp",
+            "rid": "ri.SupplierEntity.qualificationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplierEntity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1889,7 +2197,7 @@
               "type": "string"
             },
             "displayName": "SupplierName",
-            "rid": "ri.SupplierOrganization.supplierName",
+            "rid": "ri.SupplierEntity.supplierName",
             "status": {
               "type": "active"
             },
@@ -1901,7 +2209,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SupplierOrganization.updatedAt",
+            "rid": "ri.SupplierEntity.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1913,7 +2221,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SupplierOrganization.validationDigest",
+            "rid": "ri.SupplierEntity.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1921,7 +2229,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SupplierOrganization",
+        "rid": "ri.SupplierEntity",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1930,7 +2238,7 @@
     "TestResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1939,12 +2247,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "assembly",
+          "apiName": "assemblyRecord",
           "cardinality": "ONE",
-          "displayName": "assembly",
+          "displayName": "assemblyRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AssemblyRecord.test-results-for-assembly.TestResult",
+          "linkTypeRid": "ri.AssemblyRecord.assembly-record-has-test-results.TestResult",
           "objectTypeApiName": "AssemblyRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "digitalTwin",
+          "cardinality": "MANY",
+          "displayName": "digitalTwin",
+          "linkTypeRid": "ri.TestResult.test-result-feeds-digital-twin.DigitalTwin",
+          "objectTypeApiName": "DigitalTwin",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2268,7 @@
         "aliases": [],
         "apiName": "TestResult",
         "datasources": [],
-        "description": "A simulated test result for an assembled engine, covering performance and compliance checks.",
+        "description": "A simulated test result capturing run-time metrics, pass/fail status, and certification posture for an engine.",
         "displayName": "Test Result",
         "icon": {
           "color": "#2D72D2",
@@ -1962,6 +2278,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TestResult.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1980,6 +2308,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TestResult.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egtsDegreesCelsius": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EgtsDegreesCelsius",
+            "rid": "ri.TestResult.egtsDegreesCelsius",
             "status": {
               "type": "active"
             },
@@ -2010,18 +2350,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fuelFlowKgph": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FuelFlowKgph",
-            "rid": "ri.TestResult.fuelFlowKgph",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2034,24 +2362,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "measuredThrustKn": {
+          "isTestPassed": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "MeasuredThrustKn",
-            "rid": "ri.TestResult.measuredThrustKn",
+            "displayName": "IsTestPassed",
+            "rid": "ri.TestResult.isTestPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passFail": {
+          "n1Percent": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "PassFail",
-            "rid": "ri.TestResult.passFail",
+            "displayName": "N1Percent",
+            "rid": "ri.TestResult.n1Percent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TestResult.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TestResult.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TestTimestamp",
+            "rid": "ri.TestResult.testTimestamp",
             "status": {
               "type": "active"
             },
@@ -2064,18 +2428,6 @@
             },
             "displayName": "TestType",
             "rid": "ri.TestResult.testType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "testedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "TestedAt",
-            "rid": "ri.TestResult.testedAt",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2464,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiEngineLifecycleGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiEngineLifecycleGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-engine-lifecycle-to-repository-anchor.EngineDesign",
+          "objectTypeApiName": "EngineDesign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiEngineLifecycleDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiEngineLifecycleDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-engine-lifecycle-to-canonical-parent.EngineDesign",
+          "objectTypeApiName": "EngineDesign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppItonami",
-    "description": "Ontology for simulating the full lifecycle of aircraft engines — design, procurement, assembly, testing, and digital-twin operations — with UNSPSC commodity classification and ISIC Rev.4 supplier indu",
+    "description": "Ontology for simulating the full lifecycle of aircraft engines — design, procurement, assembly, testing, and digital-twin operations — with UNSPSC commodity codes and ISIC Rev.4 supplier classificatio",
     "displayName": "Itonami Engine Lifecycle",
     "rid": "ri.ontology.main.ontology.network-awai-app-itonami-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

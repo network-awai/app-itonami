@@ -1,5 +1,5 @@
-export { activateDigitalTwin } from './actions/activateDigitalTwin.js';
-export { issueProcurementOrder } from './actions/issueProcurementOrder.js';
-export { logTestResult } from './actions/logTestResult.js';
-export { recordAssemblyCompletion } from './actions/recordAssemblyCompletion.js';
-export { registerEngineDesign } from './actions/registerEngineDesign.js';
+export { freezeEngineDesign } from './actions/freezeEngineDesign.js';
+export { qualifySupplierEntity } from './actions/qualifySupplierEntity.js';
+export { recordTestOutcome } from './actions/recordTestOutcome.js';
+export { syncDigitalTwinTelemetry } from './actions/syncDigitalTwinTelemetry.js';
+export { verifyAssemblyTorque } from './actions/verifyAssemblyTorque.js';

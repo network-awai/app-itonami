@@ -1,9 +1,9 @@
 export {
-  activateDigitalTwin,
-  issueProcurementOrder,
-  logTestResult,
-  recordAssemblyCompletion,
-  registerEngineDesign,
+  freezeEngineDesign,
+  qualifySupplierEntity,
+  recordTestOutcome,
+  syncDigitalTwinTelemetry,
+  verifyAssemblyTorque,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -14,8 +14,10 @@ export {
   AssemblyRecord,
   DigitalTwin,
   EngineDesign,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProcurementOrder,
-  SupplierOrganization,
+  SupplierEntity,
   TestResult,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

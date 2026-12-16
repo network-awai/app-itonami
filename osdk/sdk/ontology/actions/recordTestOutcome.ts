@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logTestResult {
+export namespace recordTestOutcome {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace logTestResult {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    egtsDegreesCelsius: {
+      displayName: 'EgtsDegreesCelsius';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -35,32 +47,38 @@ export namespace logTestResult {
       nullable: false;
       type: 'string';
     };
-    fuelFlowKgph: {
-      displayName: 'FuelFlowKgph';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    measuredThrustKn: {
-      displayName: 'MeasuredThrustKn';
+    isTestPassed: {
+      displayName: 'IsTestPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    n1Percent: {
+      displayName: 'N1Percent';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    passFail: {
-      displayName: 'PassFail';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    testedAt: {
-      displayName: 'TestedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    testTimestamp: {
+      displayName: 'TestTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,26 +104,32 @@ export namespace logTestResult {
   };
 
   /**
-   * Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics.
+   * Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly egtsDegreesCelsius: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fuelFlowKgph?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly measuredThrustKn: ActionParam.PrimitiveType<'double'>;
+    readonly isTestPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly passFail: ActionParam.PrimitiveType<'boolean'>;
+    readonly n1Percent: ActionParam.PrimitiveType<'double'>;
 
-    readonly testedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly testTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly testType: ActionParam.PrimitiveType<'string'>;
 
@@ -117,68 +141,71 @@ export namespace logTestResult {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics.
+     * Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logTestResult.Params,
+      args: recordTestOutcome.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logTestResult.Params>,
+      args: ReadonlyArray<recordTestOutcome.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics.
+ * Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} egtsDegreesCelsius
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [fuelFlowKgph]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} measuredThrustKn
- * @param {ActionParam.PrimitiveType<"boolean">} passFail
- * @param {ActionParam.PrimitiveType<"timestamp">} [testedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTestPassed]
+ * @param {ActionParam.PrimitiveType<"double">} n1Percent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [testTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} testType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logTestResult extends ActionDefinition<logTestResult.Signatures> {
+export interface recordTestOutcome extends ActionDefinition<recordTestOutcome.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logTestResult';
-    description: 'Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics.';
-    displayName: 'Log Test Result';
+    apiName: 'recordTestOutcome';
+    description: 'Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run.';
+    displayName: 'Record Test Outcome';
     modifiedEntities: {
       TestResult: {
         created: true;
         modified: false;
       };
     };
-    parameters: logTestResult.ParamsDefinition;
-    rid: 'ri.action.log-test-result';
+    parameters: recordTestOutcome.ParamsDefinition;
+    rid: 'ri.action.record-test-outcome';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-test-result';
+    unsanitizedApiName: 'record-test-outcome';
 
-    signatures: logTestResult.Signatures;
+    signatures: recordTestOutcome.Signatures;
   };
-  apiName: 'logTestResult';
+  apiName: 'recordTestOutcome';
   type: 'action';
-  unsanitizedApiName: 'log-test-result';
+  unsanitizedApiName: 'record-test-outcome';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logTestResult: logTestResult = {
-  apiName: 'logTestResult',
+export const recordTestOutcome: recordTestOutcome = {
+  apiName: 'recordTestOutcome',
   type: 'action',
-  unsanitizedApiName: 'log-test-result',
+  unsanitizedApiName: 'record-test-outcome',
   osdkMetadata: $osdkMetadata,
 };

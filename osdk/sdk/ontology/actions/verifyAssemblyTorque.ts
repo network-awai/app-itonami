@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace activateDigitalTwin {
+export namespace verifyAssemblyTorque {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aircraftRegistration: {
-      displayName: 'AircraftRegistration';
+    assemblyTimestamp: {
+      displayName: 'AssemblyTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    buildSequence: {
+      displayName: 'BuildSequence';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +34,6 @@ export namespace activateDigitalTwin {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    cyclesSinceOverhaul: {
-      displayName: 'CyclesSinceOverhaul';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +53,41 @@ export namespace activateDigitalTwin {
       nullable: false;
       type: 'string';
     };
-    flightHours: {
-      displayName: 'FlightHours';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    isTorqueVerified: {
+      displayName: 'IsTorqueVerified';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    operationalStatus: {
-      displayName: 'OperationalStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serialNumber: {
+      displayName: 'SerialNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    torqueNm: {
+      displayName: 'TorqueNm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace activateDigitalTwin {
   };
 
   /**
-   * Create or activate a digital-twin operational record for an engine entering simulated service.
+   * Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications.
    */
   export interface Params {
-    readonly aircraftRegistration: ActionParam.PrimitiveType<'string'>;
+    readonly assemblyTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly buildSequence: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly cyclesSinceOverhaul: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +121,17 @@ export namespace activateDigitalTwin {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flightHours: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isTorqueVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly operationalStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly serialNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly torqueNm: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace activateDigitalTwin {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or activate a digital-twin operational record for an engine entering simulated service.
+     * Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: activateDigitalTwin.Params,
+      args: verifyAssemblyTorque.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<activateDigitalTwin.Params>,
+      args: ReadonlyArray<verifyAssemblyTorque.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create or activate a digital-twin operational record for an engine entering simulated service.
+ * Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} aircraftRegistration
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assemblyTimestamp]
+ * @param {ActionParam.PrimitiveType<"integer">} buildSequence
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} cyclesSinceOverhaul
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} flightHours
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} [operationalStatus]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTorqueVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} serialNumber
+ * @param {ActionParam.PrimitiveType<"double">} torqueNm
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface activateDigitalTwin extends ActionDefinition<activateDigitalTwin.Signatures> {
+export interface verifyAssemblyTorque extends ActionDefinition<verifyAssemblyTorque.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'activateDigitalTwin';
-    description: 'Create or activate a digital-twin operational record for an engine entering simulated service.';
-    displayName: 'Activate Digital Twin';
+    apiName: 'verifyAssemblyTorque';
+    description: 'Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications.';
+    displayName: 'Verify Assembly Torque';
     modifiedEntities: {
-      DigitalTwin: {
+      AssemblyRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: activateDigitalTwin.ParamsDefinition;
-    rid: 'ri.action.activate-digital-twin';
+    parameters: verifyAssemblyTorque.ParamsDefinition;
+    rid: 'ri.action.verify-assembly-torque';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'activate-digital-twin';
+    unsanitizedApiName: 'verify-assembly-torque';
 
-    signatures: activateDigitalTwin.Signatures;
+    signatures: verifyAssemblyTorque.Signatures;
   };
-  apiName: 'activateDigitalTwin';
+  apiName: 'verifyAssemblyTorque';
   type: 'action';
-  unsanitizedApiName: 'activate-digital-twin';
+  unsanitizedApiName: 'verify-assembly-torque';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const activateDigitalTwin: activateDigitalTwin = {
-  apiName: 'activateDigitalTwin',
+export const verifyAssemblyTorque: verifyAssemblyTorque = {
+  apiName: 'verifyAssemblyTorque',
   type: 'action',
-  unsanitizedApiName: 'activate-digital-twin',
+  unsanitizedApiName: 'verify-assembly-torque',
   osdkMetadata: $osdkMetadata,
 };
