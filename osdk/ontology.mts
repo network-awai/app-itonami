@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-itonami under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objEngineDesign = defineObject({
   apiName: "EngineDesign",
-  displayName: "Engine Design Record",
-  pluralDisplayName: "Engine Design Records",
-  description: "A design-phase record for an aircraft engine model, capturing engineering specifications and design authority.",
+  displayName: "Engine Design",
+  pluralDisplayName: "Engine Designs",
+  description: "A simulated engine design record capturing engineering specifications, thrust class, and design-phase milestones.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    engineModelCode: str(),
-    thrustRatingKn: dbl(),
+    designCode: str(),
+    thrustClassKnf: dbl(),
     bypassRatio: dbl(),
-    designRevision: int(),
-    designAuthority: str(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    designPhase: str(),
+    isDesignFrozen: bool(),
+    lastRevisionTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,45 +156,25 @@ export const objProcurementOrder = defineObject({
   apiName: "ProcurementOrder",
   displayName: "Procurement Order",
   pluralDisplayName: "Procurement Orders",
-  description: "A simulated procurement order for engine components, classified by UNSPSC commodity code and linked to a supplier.",
+  description: "A simulated procurement order linking engine components to suppliers classified by ISIC Rev.4 industry class.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    unspcCommodityCode: str(),
-    orderQuantity: int(),
-    unitCostUsd: dbl(),
-    orderStatus: str(),
-    procuredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSupplierOrganization = defineObject({
-  apiName: "SupplierOrganization",
-  displayName: "Supplier Organization",
-  pluralDisplayName: "Supplier Organizations",
-  description: "A supplier entity classified by ISIC Rev.4 industry class code.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    supplierName: str(),
+    orderCode: str(),
+    unspscCode: str(),
     isicClassCode: str(),
-    certificationLevel: str(),
-    countryCode: str(),
-    activeSince: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    quantity: int(),
+    unitCostUsd: dbl(),
+    orderTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +184,24 @@ export const objAssemblyRecord = defineObject({
   apiName: "AssemblyRecord",
   displayName: "Assembly Record",
   pluralDisplayName: "Assembly Records",
-  description: "A record of engine assembly, tracking component installation and build sequence.",
+  description: "A simulated assembly record tracking component installation, torque values, and build sequence for an engine unit.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     serialNumber: str(),
-    assemblyStation: str(),
-    componentCount: int(),
-    qualityScore: dbl(),
-    assembledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    buildSequence: int(),
+    torqueNm: dbl(),
+    isTorqueVerified: bool(),
+    assemblyTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +211,24 @@ export const objTestResult = defineObject({
   apiName: "TestResult",
   displayName: "Test Result",
   pluralDisplayName: "Test Results",
-  description: "A simulated test result for an assembled engine, covering performance and compliance checks.",
+  description: "A simulated test result capturing run-time metrics, pass/fail status, and certification posture for an engine.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     testType: str(),
-    passFail: bool(),
-    measuredThrustKn: dbl(),
-    fuelFlowKgph: dbl(),
-    testedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    egtsDegreesCelsius: dbl(),
+    n1Percent: dbl(),
+    isTestPassed: bool(),
+    testTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,28 +238,57 @@ export const objDigitalTwin = defineObject({
   apiName: "DigitalTwin",
   displayName: "Digital Twin",
   pluralDisplayName: "Digital Twins",
-  description: "A digital-twin operational record for an in-service engine, tracking simulated flight hours and maintenance state.",
+  description: "A simulated digital-twin instance representing an in-service engine, tracking operational hours, health index, and maintenance state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    aircraftRegistration: str(),
-    flightHours: dbl(),
-    cyclesSinceOverhaul: int(),
-    operationalStatus: str(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    twinId: str(),
+    operationalHours: dbl(),
+    healthIndex: dbl(),
+    isMaintenanceDue: bool(),
+    lastSyncTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDesignsProcurementOrders = defineLink({
-  apiName: "designsProcurementOrders",
+export const objSupplierEntity = defineObject({
+  apiName: "SupplierEntity",
+  displayName: "Supplier Entity",
+  pluralDisplayName: "Supplier Entitys",
+  description: "A simulated supplier record with ISIC Rev.4 industry classification and qualification status.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    supplierName: str(),
+    isicClassCode: str(),
+    isQualified: bool(),
+    qualificationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkDesignHasProcurementOrders = defineLink({
+  apiName: "designHasProcurementOrders",
   one: {
     object: objEngineDesign,
     metadata: {
@@ -248,18 +310,9 @@ export const linkDesignsProcurementOrders = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcurementOrdersFromSupplier = defineLink({
-  apiName: "procurementOrdersFromSupplier",
+export const linkProcurementOrderHasSupplier = defineLink({
+  apiName: "procurementOrderHasSupplier",
   one: {
-    object: objSupplierOrganization,
-    metadata: {
-      apiName: "procurementOrders",
-      displayName: "procurementOrders",
-      pluralDisplayName: "procurementOrders",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objProcurementOrder,
     metadata: {
       apiName: "supplier",
@@ -268,11 +321,20 @@ export const linkProcurementOrdersFromSupplier = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objSupplierEntity,
+    metadata: {
+      apiName: "orders",
+      displayName: "orders",
+      pluralDisplayName: "orders",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAssemblyRecordsForDesign = defineLink({
-  apiName: "assemblyRecordsForDesign",
+export const linkEngineDesignHasAssemblyRecords = defineLink({
+  apiName: "engineDesignHasAssemblyRecords",
   one: {
     object: objEngineDesign,
     metadata: {
@@ -294,8 +356,8 @@ export const linkAssemblyRecordsForDesign = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTestResultsForAssembly = defineLink({
-  apiName: "testResultsForAssembly",
+export const linkAssemblyRecordHasTestResults = defineLink({
+  apiName: "assemblyRecordHasTestResults",
   one: {
     object: objAssemblyRecord,
     metadata: {
@@ -308,48 +370,94 @@ export const linkTestResultsForAssembly = defineLink({
   toMany: {
     object: objTestResult,
     metadata: {
-      apiName: "assembly",
-      displayName: "assembly",
-      pluralDisplayName: "assembly",
+      apiName: "assemblyRecord",
+      displayName: "assemblyRecord",
+      pluralDisplayName: "assemblyRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDigitalTwinsForAssembly = defineLink({
-  apiName: "digitalTwinsForAssembly",
+export const linkTestResultFeedsDigitalTwin = defineLink({
+  apiName: "testResultFeedsDigitalTwin",
   one: {
-    object: objAssemblyRecord,
+    object: objTestResult,
     metadata: {
-      apiName: "digitalTwins",
-      displayName: "digitalTwins",
-      pluralDisplayName: "digitalTwins",
+      apiName: "digitalTwin",
+      displayName: "digitalTwin",
+      pluralDisplayName: "digitalTwin",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDigitalTwin,
     metadata: {
-      apiName: "assembly",
-      displayName: "assembly",
-      pluralDisplayName: "assembly",
+      apiName: "testResults",
+      displayName: "testResults",
+      pluralDisplayName: "testResults",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionRegisterEngineDesign = defineCreateObjectAction({
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiEngineLifecycleToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiEngineLifecycleGovernedRecords",
+      displayName: "itonamiEngineLifecycleGovernedRecords",
+      pluralDisplayName: "itonamiEngineLifecycleGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEngineDesign,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiEngineLifecycleToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiEngineLifecycleDomainItems",
+      displayName: "itonamiEngineLifecycleDomainItems",
+      pluralDisplayName: "itonamiEngineLifecycleDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEngineDesign,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionFreezeEngineDesign = defineCreateObjectAction({
   objectType: objEngineDesign,
-  apiName: "register-engine-design",
-  displayName: "Register Engine Design",
-  description: "Create a new engine design record with initial specifications and design authority assignment.",
+  apiName: "freeze-engine-design",
+  displayName: "Freeze Engine Design",
+  description: "Sets isDesignFrozen to true, locking the design baseline for downstream procurement.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    engineModelCode: reqStr(),
-    thrustRatingKn: reqDbl(),
+    designCode: reqStr(),
+    thrustClassKnf: reqDbl(),
     bypassRatio: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -359,17 +467,17 @@ export const actionRegisterEngineDesign = defineCreateObjectAction({
   },
 });
 
-export const actionIssueProcurementOrder = defineCreateObjectAction({
-  objectType: objProcurementOrder,
-  apiName: "issue-procurement-order",
-  displayName: "Issue Procurement Order",
-  description: "Create a procurement order linked to a design, specifying UNSPSC commodity code and supplier.",
+export const actionQualifySupplierEntity = defineCreateObjectAction({
+  objectType: objSupplierEntity,
+  apiName: "qualify-supplier-entity",
+  displayName: "Qualify Supplier Entity",
+  description: "Marks a supplier as qualified by setting isQualified to true and recording the qualification timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    unspcCommodityCode: reqStr(),
-    orderQuantity: reqInt(),
-    unitCostUsd: reqDbl(),
+    supplierName: reqStr(),
+    isicClassCode: reqStr(),
+    isQualified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,17 +486,17 @@ export const actionIssueProcurementOrder = defineCreateObjectAction({
   },
 });
 
-export const actionRecordAssemblyCompletion = defineCreateObjectAction({
+export const actionVerifyAssemblyTorque = defineCreateObjectAction({
   objectType: objAssemblyRecord,
-  apiName: "record-assembly-completion",
-  displayName: "Record Assembly Completion",
-  description: "Log the completion of an engine assembly, assigning a serial number and quality score.",
+  apiName: "verify-assembly-torque",
+  displayName: "Verify Assembly Torque",
+  description: "Sets isTorqueVerified to true after confirming the applied torque matches engineering specifications.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     serialNumber: reqStr(),
-    assemblyStation: reqStr(),
-    componentCount: reqInt(),
+    buildSequence: reqInt(),
+    torqueNm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,17 +505,17 @@ export const actionRecordAssemblyCompletion = defineCreateObjectAction({
   },
 });
 
-export const actionLogTestResult = defineCreateObjectAction({
+export const actionRecordTestOutcome = defineCreateObjectAction({
   objectType: objTestResult,
-  apiName: "log-test-result",
-  displayName: "Log Test Result",
-  description: "Record a simulated test outcome for an assembled engine, including pass/fail and performance metrics.",
+  apiName: "record-test-outcome",
+  displayName: "Record Test Outcome",
+  description: "Updates the test result with pass/fail status, peak EGT, and N1 metrics from a simulated test run.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     testType: reqStr(),
-    passFail: reqBool(),
-    measuredThrustKn: reqDbl(),
+    egtsDegreesCelsius: reqDbl(),
+    n1Percent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,17 +524,17 @@ export const actionLogTestResult = defineCreateObjectAction({
   },
 });
 
-export const actionActivateDigitalTwin = defineCreateObjectAction({
+export const actionSyncDigitalTwinTelemetry = defineCreateObjectAction({
   objectType: objDigitalTwin,
-  apiName: "activate-digital-twin",
-  displayName: "Activate Digital Twin",
-  description: "Create or activate a digital-twin operational record for an engine entering simulated service.",
+  apiName: "sync-digital-twin-telemetry",
+  displayName: "Sync Digital Twin Telemetry",
+  description: "Updates operational hours, health index, and maintenance-due flag from the latest telemetry sync.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    aircraftRegistration: reqStr(),
-    flightHours: reqDbl(),
-    cyclesSinceOverhaul: reqInt(),
+    twinId: reqStr(),
+    operationalHours: reqDbl(),
+    healthIndex: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

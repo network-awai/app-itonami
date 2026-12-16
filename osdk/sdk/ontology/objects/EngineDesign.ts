@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProcurementOrder } from './ProcurementOrder.js';
 import type { AssemblyRecord } from './AssemblyRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +21,27 @@ import type {
 export namespace EngineDesign {
   export type PropertyKeys =
     | 'bypassRatio'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designAuthority'
-    | 'designRevision'
+    | 'designCode'
+    | 'designPhase'
     | 'egressPermitted'
-    | 'engineModelCode'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'thrustRatingKn'
+    | 'isDesignFrozen'
+    | 'lastRevisionTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'thrustClassKnf'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assemblyRecords: AssemblyRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly procurementOrders: ProcurementOrder.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -47,33 +54,33 @@ export namespace EngineDesign {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DesignAuthority'
+     *   display name: 'DesignCode'
      */
-    readonly designAuthority: $PropType['string'] | undefined;
+    readonly designCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DesignRevision'
+     *   display name: 'DesignPhase'
      */
-    readonly designRevision: $PropType['integer'] | undefined;
+    readonly designPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngineModelCode'
-     */
-    readonly engineModelCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +102,33 @@ export namespace EngineDesign {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'IsDesignFrozen'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly isDesignFrozen: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThrustRatingKn'
+     *   display name: 'LastRevisionTimestamp'
      */
-    readonly thrustRatingKn: $PropType['double'] | undefined;
+    readonly lastRevisionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThrustClassKnf'
+     */
+    readonly thrustClassKnf: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +171,8 @@ export interface EngineDesign extends $ObjectTypeDefinition {
     strictProps: EngineDesign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EngineDesign';
-    description: 'A design-phase record for an aircraft engine model, capturing engineering specifications and design authority.';
-    displayName: 'Engine Design Record';
+    description: 'A simulated engine design record capturing engineering specifications, thrust class, and design-phase milestones.';
+    displayName: 'Engine Design';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +180,16 @@ export interface EngineDesign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assemblyRecords: $ObjectMetadata.Link<AssemblyRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       procurementOrders: $ObjectMetadata.Link<ProcurementOrder, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,33 +204,33 @@ export interface EngineDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DesignAuthority'
+       *   display name: 'DesignCode'
        */
-      designAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      designCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DesignRevision'
+       *   display name: 'DesignPhase'
        */
-      designRevision: $PropertyDef<'integer', 'nullable', 'single'>;
+      designPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngineModelCode'
-       */
-      engineModelCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +252,33 @@ export interface EngineDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'IsDesignFrozen'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isDesignFrozen: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThrustRatingKn'
+       *   display name: 'LastRevisionTimestamp'
        */
-      thrustRatingKn: $PropertyDef<'double', 'nullable', 'single'>;
+      lastRevisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThrustClassKnf'
+       */
+      thrustClassKnf: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EngineDesign } from './EngineDesign.js';
-import type { SupplierOrganization } from './SupplierOrganization.js';
+import type { SupplierEntity } from './SupplierEntity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,35 @@ import type {
 
 export namespace ProcurementOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'orderQuantity'
-    | 'orderStatus'
-    | 'procuredAt'
+    | 'isicClassCode'
+    | 'ontologyVerificationState'
+    | 'orderCode'
+    | 'orderTimestamp'
+    | 'quantity'
+    | 'repositoryAnchorId'
     | 'unitCostUsd'
-    | 'unspcCommodityCode'
+    | 'unspscCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly design: $SingleLinkAccessor<EngineDesign>;
-    readonly supplier: $SingleLinkAccessor<SupplierOrganization>;
+    readonly supplier: SupplierEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +80,39 @@ export namespace ProcurementOrder {
     /**
      *   property status: active
      *
-     *   display name: 'OrderQuantity'
+     *   display name: 'IsicClassCode'
      */
-    readonly orderQuantity: $PropType['integer'] | undefined;
+    readonly isicClassCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcuredAt'
+     *   display name: 'OrderCode'
      */
-    readonly procuredAt: $PropType['timestamp'] | undefined;
+    readonly orderCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrderTimestamp'
+     */
+    readonly orderTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Quantity'
+     */
+    readonly quantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +122,9 @@ export namespace ProcurementOrder {
     /**
      *   property status: active
      *
-     *   display name: 'UnspcCommodityCode'
+     *   display name: 'UnspscCode'
      */
-    readonly unspcCommodityCode: $PropType['string'] | undefined;
+    readonly unspscCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ProcurementOrder extends $ObjectTypeDefinition {
     strictProps: ProcurementOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcurementOrder';
-    description: 'A simulated procurement order for engine components, classified by UNSPSC commodity code and linked to a supplier.';
+    description: 'A simulated procurement order linking engine components to suppliers classified by ISIC Rev.4 industry class.';
     displayName: 'Procurement Order';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface ProcurementOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       design: $ObjectMetadata.Link<EngineDesign, false>;
-      supplier: $ObjectMetadata.Link<SupplierOrganization, false>;
+      supplier: $ObjectMetadata.Link<SupplierEntity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +228,39 @@ export interface ProcurementOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderQuantity'
+       *   display name: 'IsicClassCode'
        */
-      orderQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      isicClassCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      orderStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcuredAt'
+       *   display name: 'OrderCode'
        */
-      procuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrderTimestamp'
+       */
+      orderTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Quantity'
+       */
+      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +270,9 @@ export interface ProcurementOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UnspcCommodityCode'
+       *   display name: 'UnspscCode'
        */
-      unspcCommodityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      unspscCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

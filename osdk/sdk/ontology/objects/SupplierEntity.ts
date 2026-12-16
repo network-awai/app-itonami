@@ -15,44 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplierOrganization {
+export namespace SupplierEntity {
   export type PropertyKeys =
-    | 'activeSince'
-    | 'certificationLevel'
-    | 'countryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isicClassCode'
+    | 'isQualified'
+    | 'ontologyVerificationState'
+    | 'qualificationTimestamp'
+    | 'repositoryAnchorId'
     | 'supplierName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procurementOrders: ProcurementOrder.ObjectSet;
+    readonly orders: $SingleLinkAccessor<ProcurementOrder>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveSince'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeSince: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertificationLevel'
-     */
-    readonly certificationLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CountryCode'
-     */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +82,30 @@ export namespace SupplierOrganization {
     /**
      *   property status: active
      *
+     *   display name: 'IsQualified'
+     */
+    readonly isQualified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QualificationTimestamp'
+     */
+    readonly qualificationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SupplierName'
      */
     readonly supplierName: $PropType['string'] | undefined;
@@ -110,35 +124,35 @@ export namespace SupplierOrganization {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplierOrganization, SupplierOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<SupplierEntity, SupplierEntity.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplierOrganization.Props = keyof SupplierOrganization.Props,
-  > = $Osdk.Instance<SupplierOrganization, OPTIONS, K>;
+    K extends keyof SupplierEntity.Props = keyof SupplierEntity.Props,
+  > = $Osdk.Instance<SupplierEntity, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplierOrganization.Props = keyof SupplierOrganization.Props,
+    K extends keyof SupplierEntity.Props = keyof SupplierEntity.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplierOrganization extends $ObjectTypeDefinition {
+export interface SupplierEntity extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplierOrganization';
+  apiName: 'SupplierEntity';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplierOrganization.ObjectSet;
-    props: SupplierOrganization.Props;
-    linksType: SupplierOrganization.Links;
-    strictProps: SupplierOrganization.StrictProps;
+    objectSet: SupplierEntity.ObjectSet;
+    props: SupplierEntity.Props;
+    linksType: SupplierEntity.Links;
+    strictProps: SupplierEntity.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'SupplierOrganization';
-    description: 'A supplier entity classified by ISIC Rev.4 industry class code.';
-    displayName: 'Supplier Organization';
+    apiName: 'SupplierEntity';
+    description: 'A simulated supplier record with ISIC Rev.4 industry classification and qualification status.';
+    displayName: 'Supplier Entity';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface SupplierOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procurementOrders: $ObjectMetadata.Link<ProcurementOrder, true>;
+      orders: $ObjectMetadata.Link<ProcurementOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +175,9 @@ export interface SupplierOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveSince'
+       *   display name: 'CanonicalTargetId'
        */
-      activeSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertificationLevel'
-       */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CountryCode'
-       */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +217,30 @@ export interface SupplierOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsQualified'
+       */
+      isQualified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QualificationTimestamp'
+       */
+      qualificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SupplierName'
        */
       supplierName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -231,7 +257,7 @@ export interface SupplierOrganization extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplierOrganization';
+    rid: 'ri.SupplierEntity';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +265,13 @@ export interface SupplierOrganization extends $ObjectTypeDefinition {
   };
 }
 
-export const SupplierOrganization = {
+export const SupplierEntity = {
   type: 'object',
-  apiName: 'SupplierOrganization',
+  apiName: 'SupplierEntity',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplierOrganization',
+    rid: 'ri.SupplierEntity',
   },
-} satisfies SupplierOrganization & { internalDoNotUseMetadata: { rid: string } } as SupplierOrganization;
+} satisfies SupplierEntity & { internalDoNotUseMetadata: { rid: string } } as SupplierEntity;
